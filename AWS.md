@@ -160,7 +160,7 @@ sudo yum install postgresql postgresql-server postgresql-devel postgresql-contri
 sudo service postgresql initdb
 ```
 
-Specify the user access in `/var/lib/pgsql9/data/pg_hba.conf`. You can directly copy the file from this repository https://github.com/salekd/plant_monitor/blob/master/config/pg_hba.conf 
+Specify the user access in `/var/lib/pgsql9/data/pg_hba.conf`. You can directly copy the file from this repository https://github.com/salekd/plant_monitor_aws/blob/master/config/pg_hba.conf 
 
 ```
 # TYPE  DATABASE        USER            ADDRESS                 METHOD
@@ -174,7 +174,7 @@ host    all             plant_monitor   0.0.0.0/0               md5
 host    all             all             ::1/128                 md5
 ```
 
-Make the database accessible from outside by making the following changes in `/var/lib/pgsql9/data/postgresql.conf`. You can directly copy the file from this repository https://github.com/salekd/plant_monitor/blob/master/config/postgresql.conf
+Make the database accessible from outside by making the following changes in `/var/lib/pgsql9/data/postgresql.conf`. You can directly copy the file from this repository https://github.com/salekd/plant_monitor_aws/blob/master/config/postgresql.conf
 
 ```
 listen_addresses = '*'
@@ -281,7 +281,8 @@ sudo mkdir /data
 sudo chown ec2-user:ec2-user /data
 mkdir /data/measurements
 mkdir /data/images
-cp /home/ec2-user/plant_monitor/measurements/data.csv /data/measurements
+cp /home/ec2-user/plant_monitor_aws/measurements/* /data/measurements
+cp /home/ec2-user/plant_monitor_aws/images/* /data/images
 ```
 
 Enter the correct password in the PostgreSQL URI in `flask_app.cfg'.
@@ -291,7 +292,7 @@ Enter the correct password in the PostgreSQL URI in `flask_app.cfg'.
 Run the Flask application.
 
 ```
-cd /home/ec2-user/plant_monitor
+cd /home/ec2-user/plant_monitor_aws
 nohup python flask_app.py &
 ```
 
@@ -383,7 +384,7 @@ Generate configuration file.
 jupyterhub --generate-config
 ```
 
-Add the following lines into `jupyterhub_config.py`. You can directly copy the file from this repository to your home directory https://github.com/salekd/plant_monitor/blob/master/config/jupyterhub_config.py
+Add the following lines into `jupyterhub_config.py`. You can directly copy the file from this repository to your home directory https://github.com/salekd/plant_monitor_aws/blob/master/config/jupyterhub_config.py
 
 ```
 c.JupyterHub.port = 8000
@@ -406,7 +407,7 @@ Create a new directory for Jupyter notebooks in the `plant_monitor` user home di
 ```
 sudo mkdir /home/plant_monitor/notebooks
 sudo chown plant_monitor:plant_monitor /home/plant_monitor/notebooks
-sudo cp /home/ec2-user/plant_monitor/notebooks/*.ipynb /home/plant_monitor/notebooks
+sudo cp /home/ec2-user/plant_monitor_aws/notebooks/*.ipynb /home/plant_monitor/notebooks
 ```
 
 Start JupyterHub as a super user.
