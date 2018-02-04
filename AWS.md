@@ -281,8 +281,8 @@ sudo mkdir /data
 sudo chown ec2-user:ec2-user /data
 mkdir /data/measurements
 mkdir /data/images
-cp /home/ec2-user/plant_monitor_aws/measurements/* /data/measurements
-cp /home/ec2-user/plant_monitor_aws/images/* /data/images
+cp /home/ec2-user/plant_monitor_rpi/measurements/* /data/measurements
+cp /home/ec2-user/plant_monitor_rpi/images/* /data/images
 ```
 
 Enter the correct password in the PostgreSQL URI in `flask_app.cfg'.
@@ -407,7 +407,7 @@ Create a new directory for Jupyter notebooks in the `plant_monitor` user home di
 ```
 sudo mkdir /home/plant_monitor/notebooks
 sudo chown plant_monitor:plant_monitor /home/plant_monitor/notebooks
-sudo cp /home/ec2-user/plant_monitor_aws/notebooks/*.ipynb /home/plant_monitor/notebooks
+sudo cp /home/ec2-user/plant_monitor_rpi/notebooks/*.ipynb /home/plant_monitor/notebooks
 ```
 
 Start JupyterHub as a super user.
