@@ -12,7 +12,7 @@ Once installed, after restarting the EC2 instance all the services can be starte
 ```
 ssh -i .ssh/my_first_EC2_key.pem ec2-user@ec2-34-243-27-176.eu-west-1.compute.amazonaws.com
 
-source plant_monitor/ec2_start.sh
+source plant_monitor_aws/ec2_start.sh
 ```
 
 
