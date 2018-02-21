@@ -42,7 +42,7 @@ Update packages.
 sudo yum update
 ```
 
-Besides the default user `ec2-user`, add a new user `plant_monitor`.
+Besides the default user `ec2-user`, add new users: `plant_monitor` for development purposes, `student01` for students and `teacher01` for teachers.
 The following link gives some further information on how to do this. https://aws.amazon.com/premiumsupport/knowledge-center/new-user-accounts-linux-instance/
 
 ```
@@ -204,7 +204,7 @@ CREATE USER plant_monitor NOSUPERUSER;
 ALTER USER plant_monitor WITH PASSWORD '...';
 ```
 
-Create the database and table for the measurements and grant the access rights. User `flask_app` has all privileges and will be used in the Flask REST API to upload data to the database table. User 'plant_monitor' will have only the read access and will be used by students to read data.
+Create the database and table for the measurements and grant the access rights. User `flask_app` has all privileges and will be used in the Flask REST API to upload data to the database table. User `plant_monitor` will have only the read access and will be used by students to read data.
 
 ```
 CREATE DATABASE plant_monitor_db;
