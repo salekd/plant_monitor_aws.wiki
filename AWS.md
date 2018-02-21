@@ -388,12 +388,28 @@ Add the following lines into `jupyterhub_config.py`. You can directly copy the f
 
 ```
 c.JupyterHub.port = 8000
+c.JupyterHub.services = [
+    {
+        'name': 'cull-idle',
+        'admin': True,
+        'command': 'python cull_idle_servers.py --timeout=3600'.split(),
+    }
+]
 c.JupyterHub.ssl_cert = '/home/ec2-user/certs/mycert.pem'
 c.JupyterHub.ssl_key = '/home/ec2-user/certs/mykey.key'
 c.Spawner.notebook_dir = '~/notebooks'
 c.Authenticator.admin_users = {'ec2-user'}
 c.Authenticator.whitelist = {'ec2-user', 'plant_monitor', 'student01', 'student02', 'student03', 'student04', 'student05', 'student06', 'student07', 'student08', 'student09', 'student10', 'teacher01', 'teacher02', 'teacher03'}
 c.LocalAuthenticator.create_system_users = True
+```
+
+In order to save resources, the cull-idle service can be used to shut down idle single-user notebook servers.
+https://github.com/jupyterhub/jupyterhub/tree/master/examples/cull-idle
+
+You will need to download the python script into your home directory.
+
+```
+wget https://raw.githubusercontent.com/jupyterhub/jupyterhub/master/examples/cull-idle/cull_idle_servers.py
 ```
 
 Check that the PAM authentication is working.
