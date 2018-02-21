@@ -419,7 +419,9 @@ do
     sudo chown student${i}:student${i} /home/student${i}/notebooks
     sudo cp /home/ec2-user/plant_monitor_rpi/notebooks/*.ipynb /home/student${i}/notebooks
 done
+```
 
+```
 for i in {01..03}
 do
     sudo mkdir /home/teacher${i}/notebooks
