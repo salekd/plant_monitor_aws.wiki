@@ -410,6 +410,24 @@ sudo chown plant_monitor:plant_monitor /home/plant_monitor/notebooks
 sudo cp /home/ec2-user/plant_monitor_rpi/notebooks/*.ipynb /home/plant_monitor/notebooks
 ```
 
+For the other users, you can use a for loop.
+
+```
+for i in {01..10}
+do
+    sudo mkdir /home/student${i}/notebooks
+    sudo chown student${i}:student${i} /home/student${i}/notebooks
+    sudo cp /home/ec2-user/plant_monitor_rpi/notebooks/*.ipynb /home/student${i}/notebooks
+done
+
+for i in {01..03}
+do
+    sudo mkdir /home/teacher${i}/notebooks
+    sudo chown teacher${i}:teacher${i} /home/teacher${i}/notebooks
+    sudo cp /home/ec2-user/plant_monitor_rpi/notebooks/*.ipynb /home/teacher${i}/notebooks
+done
+```
+
 Start JupyterHub as a super user.
 
 ```
