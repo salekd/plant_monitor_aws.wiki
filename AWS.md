@@ -328,7 +328,7 @@ https://github.com/swege/flask-restful-swagger-2.0
 Download the json file describing the RESTful service.
 
 ```
-curl http://ec2-34-243-27-176.eu-west-1.compute.amazonaws.com:5000/api/swagger.json -o /home/ec2-user/plant_monitor/swagger.json
+curl http://ec2-34-243-27-176.eu-west-1.compute.amazonaws.com:5000/api/swagger.json -o /home/ec2-user/plant_monitor_aws/swagger.json
 ```
 
 Alternatively, one can use flask-autodoc instead of Swagger for the RESTful service documentation. https://github.com/acoomans/flask-autodoc
