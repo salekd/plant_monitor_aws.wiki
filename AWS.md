@@ -228,8 +228,8 @@ CREATE TABLE bme280 (
      pressure REAL,
      humidity REAL
 );
-GRANT ALL PRIVILEGES ON TABLE measurements TO flask_app;
-GRANT SELECT ON TABLE measurements TO plant_monitor;
+GRANT ALL PRIVILEGES ON TABLE bme280 TO flask_app;
+GRANT SELECT ON TABLE bme280 TO plant_monitor;
 
 CREATE TABLE si1145 (
      device VARCHAR(20),
@@ -238,8 +238,8 @@ CREATE TABLE si1145 (
      IR REAL,
      UV REAL
 );
-GRANT ALL PRIVILEGES ON TABLE measurements TO flask_app;
-GRANT SELECT ON TABLE measurements TO plant_monitor;
+GRANT ALL PRIVILEGES ON TABLE si1145 TO flask_app;
+GRANT SELECT ON TABLE si1145 TO plant_monitor;
 ```
 
 This is an example on how to insert and read data.
