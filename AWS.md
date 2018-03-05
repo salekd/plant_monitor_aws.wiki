@@ -6,6 +6,7 @@ We choose to store and analyze data in the cloud. The complete solution consists
 * [Flask](#flask) for the REST API endpoints to upload data to the database and files
 * [Swagger](#swagger) to view the REST API documentation
 * [JupyterHub](#jupyterhub) to write Jupyter notebooks for data analysis and visualisations, supporting multiple users
+* [Dash](#dash) to view measurements in an interactive dashboard
 
 Once installed, after restarting the EC2 instance all the services can be started using the following script from this repository. 
 
@@ -29,6 +30,7 @@ The following inbound traffic has to be enabled in the **EC2 security group**:
 * custom TCP role, port 5000, your IP address - for Flask
 * custom TCP role, port 8000, your IP address - for JupyterHub
 * custom TCP role, port 8888, your IP address - for Jupyter
+* custom TCP role, port 8050, your IP address - for Dash
 
 The instance can be accessed with SSH using your private key.
 
@@ -477,3 +479,26 @@ JupyterHub will be available on port 8000.
 https://ec2-34-243-27-176.eu-west-1.compute.amazonaws.com:8000
 
 For troubleshooting, see https://github.com/jupyterhub/jupyterhub/issues/1377
+
+
+
+***
+### Dash
+
+Dash is a Python framework for building analytical web applications. It is used here to create an interactive dashboard. See the links below for more information.
+* https://plot.ly/products/dash/
+* https://medium.com/@plotlygraphs/introducing-dash-5ecf7191b503
+
+Install the following packages.
+
+```
+sudo pip install dash==0.21.0  # The core dash backend
+sudo pip install dash-renderer==0.11.3  # The dash front-end
+sudo pip install dash-html-components==0.9.0  # HTML components
+sudo pip install dash-core-components==0.20.2  # Supercharged components
+sudo pip install plotly --upgrade  # Plotly graphing library used in examples
+```
+
+Dash will be available on port 8050.
+
+http://ec2-34-243-27-176.eu-west-1.compute.amazonaws.com:8050/
