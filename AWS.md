@@ -210,8 +210,10 @@ Create the database and table for the measurements and grant the access rights. 
 
 ```
 CREATE DATABASE plant_monitor_db;
+
 \list
 \connect plant_monitor_db
+
 CREATE TABLE measurements (
      device VARCHAR(20),
      time TIMESTAMP,
