@@ -242,6 +242,14 @@ CREATE TABLE si1145 (
 );
 GRANT ALL PRIVILEGES ON TABLE si1145 TO flask_app;
 GRANT SELECT ON TABLE si1145 TO plant_monitor;
+
+CREATE TABLE pump (
+     device VARCHAR(20),
+     time TIMESTAMP,
+     duration REAL
+);
+GRANT ALL PRIVILEGES ON TABLE pump TO flask_app;
+GRANT SELECT ON TABLE pump TO plant_monitor;
 ```
 
 This is an example on how to insert and read data.
